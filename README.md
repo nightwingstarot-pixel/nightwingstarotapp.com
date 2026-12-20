@@ -15,6 +15,6 @@ Abrir `index.html` num navegador ou executar `python3 -m http.server 8000` na ra
 
 ## Publicação
 
-A página pode ser publicada pelo GitHub Pages na raiz do ramo principal, desde que o plano GitHub permita a publicação do repositório privado. Não alterar a visibilidade do repositório sem autorização expressa da proprietária.
+O código permanece num repositório privado. A publicação não está configurada. O GitHub Pages não é um alojamento adequado para a futura loja, os pagamentos e as operações comerciais; para o website comercial, selecionar uma plataforma de alojamento que permita estas funcionalidades e mantenha o código privado. Não alterar a visibilidade do repositório sem autorização expressa da proprietária.
 
 A Academia, as ferramentas interativas, a biblioteca e os formulários novos serão desenvolvidos por etapas. As ligações externas atuais remetem para o site existente e para as redes sociais; não foram implementados pagamentos, recolha de dados ou área de clientes nesta versão.
