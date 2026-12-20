@@ -1,0 +1,6 @@
+[build]
+  command = "mkdir -p dist && cp index.html styles.css script.js dist/ && cp -R assets dist/assets"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
