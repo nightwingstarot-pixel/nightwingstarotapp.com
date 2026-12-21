@@ -56,6 +56,18 @@ select{max-width:420px;color:var(--ink);border:1px solid #967653;background:#211
 .rhythm-premium{background:radial-gradient(ellipse at 85% 50%,#44294e,#1b1223);border:1px solid #bd955d;border-radius:16px;padding:clamp(22px,4vw,36px);grid-template-columns:1.65fr 1fr}
 .rhythm-price{font:42px var(--serif);color:var(--gold);margin-bottom:12px}.rhythm-premium .btn{width:100%}
 @media(max-width:740px){.rhythm-layout,.rhythm-premium{grid-template-columns:1fr;gap:20px}.rhythm-card{padding:20px}}
+
+/* Janela de boas-vindas */
+#welcome{width:min(92vw,480px);max-height:88dvh;overflow:auto;margin:auto;padding:clamp(24px,6vw,42px);border:1px solid #ac845f;border-radius:18px;background:radial-gradient(ellipse at 50% 0%,#42274f 0%,transparent 68%),#191020;color:var(--ink);box-shadow:0 24px 90px #07040bd9;text-align:center;position:fixed;inset:0}
+#welcome::backdrop{background:#09050dde;backdrop-filter:blur(4px)}
+#welcome .welcome-close{position:absolute;right:14px;top:14px;display:grid;place-items:center;width:44px;height:44px;background:#1f142b;border:1px solid #80644c;border-radius:50%;color:var(--gold);font:28px/1 system-ui}
+#welcome .welcome-logo{display:block;width:112px;max-width:38%;height:auto;margin:0 auto 15px}
+#welcome h2{font-size:clamp(29px,6vw,42px);margin:8px 0 16px}
+#welcome p{margin:0 auto 22px;max-width:37ch}
+#welcome .welcome-actions{display:grid;gap:10px}
+#welcome .btn{width:100%;min-height:48px}
+#welcome .welcome-dismiss{padding:10px 12px;color:var(--text);border:0;background:transparent;text-decoration:underline;text-underline-offset:4px;font-size:14px}
+body:has(#welcome[open]){overflow:hidden}
 </style></head>
 <body id="inicio"><a class="skip" href="#consultas">Saltar para as consultas</a>
 <header><div class="wrap"><a class="brand" href="#inicio"><img src="assets/night-wings-logo.webp" alt="">Night Wings <span>Tarot</span></a>
@@ -123,6 +135,19 @@ select{max-width:420px;color:var(--ink);border:1px solid #967653;background:#211
 <details id="academia"><summary>Posso aprender a ler as cartas?</summary><p>Comece por observar uma carta. Anote o primeiro pormenor que lhe chamou a atenção, a emoção que despertou e uma pergunta para o dia. À noite, releia o que escreveu.</p></details></div></div></section>
 <section class="wrap block center" id="contactos"><div class="kicker">Fale com a Rita</div><h2>Precisa de ajuda a escolher?</h2><div class="actions"><a class="btn" href="https://wa.me/351969388656?text=Ol%C3%A1%2C%20Rita%21%20Gostaria%20de%20ajuda%20para%20escolher%20uma%20consulta.">WhatsApp ↗</a><a class="btn line" href="mailto:nightwingstarot@gmail.com">Enviar email</a><button class="btn line" hidden id="share">Partilhar consultas</button></div><p id="notice" role="status"></p></section></main>
 <footer><div class="wrap"><span>© Night Wings Tarot</span><a href="https://sites.google.com/view/night-wings-tarot/termos-e-condi%C3%A7%C3%B5es">Termos e condições</a><a href="https://sites.google.com/view/night-wings-tarot/pol%C3%ADtica-de-privacidade">Privacidade</a><a href="https://www.instagram.com/nightwings_tarot/">Instagram</a><a href="https://www.facebook.com/Nightwingstarot">Facebook</a><a href="https://www.tiktok.com/@nightwingstarot">TikTok</a><a href="#inicio">Topo ↑</a></div></footer>
+
+<dialog id="welcome" aria-labelledby="welcomeTitle" aria-describedby="welcomeDesc">
+  <button type="button" class="welcome-close" aria-label="Fechar mensagem de boas-vindas" data-welcome-close autofocus>×</button>
+  <img class="welcome-logo" src="assets/night-wings-logo.webp" alt="">
+  <div class="kicker">Night Wings Tarot</div>
+  <h2 id="welcomeTitle">Bem-vindo ao seu espaço de reflexão</h2>
+  <p id="welcomeDesc">Descubra o seu Tarot e Zodíaco para o dia, a semana e o mês. Experimente gratuitamente ou aprofunde a sua leitura com a análise completa por 10 €.</p>
+  <div class="welcome-actions">
+    <a class="btn" href="#ritmos" data-welcome-action>Experimentar gratuitamente</a>
+    <a class="btn line" href="#consultas" data-welcome-action>Ver consultas</a>
+    <button type="button" class="welcome-dismiss" data-welcome-close>Continuar a explorar</button>
+  </div>
+</dialog>
 <script>const cycle22=n=>((n-1)%22+22)%22+1;
 const cycleSigns=['Carneiro','Touro','Gémeos','Caranguejo','Leão','Virgem','Balança','Escorpião','Sagitário','Capricórnio','Aquário','Peixes'];
 const signThemes=[
@@ -248,4 +273,17 @@ const resetRhythm=()=>{$('rhythmResult').hidden=true;$('rhythmError').textConten
 $('rhythmForm').addEventListener('input',resetRhythm);$('rhythmForm').addEventListener('reset',resetRhythm);
 $('rhythmForm').onsubmit=e=>{e.preventDefault();resetRhythm();try{cycleDisplay();$('rhythmResult').scrollIntoView({block:'nearest'})}catch(err){$('rhythmError').textContent=err.message}};
 $('rhythmBuy').addEventListener('click',e=>{try{cycleDisplay()}catch{e.preventDefault();resetRhythm();$('rhythmError').textContent='Calcule novamente a sua leitura.'}});
+
+;(() => {
+  const dialog = document.getElementById('welcome');
+  if (!dialog || typeof dialog.showModal !== 'function') return;
+  const key = 'nwt-welcome-v1';
+  const close = () => { if (dialog.open) dialog.close(); };
+  dialog.querySelectorAll('[data-welcome-close],[data-welcome-action]').forEach(el => el.addEventListener('click', close));
+  dialog.addEventListener('click', event => { if (event.target === dialog) { const rect = dialog.getBoundingClientRect(); if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) close(); }});
+  if (location.hash && location.hash !== '#inicio') return;
+  try { if (sessionStorage.getItem(key)) return; } catch {}
+  dialog.showModal();
+  try { sessionStorage.setItem(key, '1'); } catch {}
+})();
 </script></body></html>
