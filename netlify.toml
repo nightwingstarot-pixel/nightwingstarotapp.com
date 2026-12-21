@@ -1,5 +1,5 @@
 [build]
-  command = "mkdir -p dist && cp index.html styles.css script.js dist/ && cp -R assets dist/assets"
+  command = "mkdir -p dist && cp index.html styles.css script.js dist/ && cp -R assets dist/assets && cp -R nexus dist/nexus"
   publish = "dist"
 
 [build.environment]
